@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "dispatch_day": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "shelf_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "quantity": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 100000000
+    },
+    "lots": {
+      "maxItems": 250,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "expiry_day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "id",
+          "expiry_day",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "dispatch_day",
+    "shelf_days",
+    "quantity",
+    "lots"
+  ],
+  "additionalProperties": false
+}

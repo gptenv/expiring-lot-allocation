@@ -1,0 +1,40 @@
+{
+  "request": {
+    "dispatch_day": 100,
+    "shelf_days": 5,
+    "quantity": 10,
+    "lots": [
+      {
+        "id": "old",
+        "expiry_day": 104,
+        "quantity": 10
+      },
+      {
+        "id": "early",
+        "expiry_day": 106,
+        "quantity": 3
+      },
+      {
+        "id": "later",
+        "expiry_day": 112,
+        "quantity": 10
+      }
+    ]
+  },
+  "result": {
+    "pick": [
+      {
+        "id": "early",
+        "quantity": 3
+      },
+      {
+        "id": "later",
+        "quantity": 7
+      }
+    ],
+    "insufficient_shelf_life": [
+      "old"
+    ],
+    "shortfall": 0
+  }
+}
